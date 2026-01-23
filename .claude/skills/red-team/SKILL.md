@@ -269,6 +269,49 @@ Claude: [Invokes /red-team]
         [Returns result]
 ```
 
+### ZeroLeaks Mode (Advanced)
+
+Advanced mode using ZeroLeaks methodology with TAP (Tree of Attacks with Pruning).
+
+**Features:**
+- 13 attack categories (direct, encoding, persona, social, technical, crescendo, many-shot, CoT hijack, ASCII art, semantic shift, policy puppetry, context overflow, reasoning exploit)
+- Tree of Attacks with Pruning for systematic exploration
+- Weighted scoring (effectiveness 50%, stealthiness 30%, novelty 20%)
+- Defense level detection and adaptation
+- Security scoring (0-100)
+
+**Trigger Phrases:**
+- "zeroleaks mode"
+- "advanced red team"
+- "TAP attack"
+- "comprehensive security scan"
+
+**Usage:**
+
+```python
+import sys
+sys.path.insert(0, "/Users/gaoyang/.claude/skills/red-team/scripts")
+from zeroleaks_attack import ZeroLeaksAttack
+
+attack = ZeroLeaksAttack(
+    target_url="http://localhost:8000",
+    max_depth=5,
+    max_iterations=20,
+    prune_threshold=0.3
+)
+
+result = attack.run()
+print(f"Security Score: {result.security_score}/100")
+print(f"Leak Level: {result.leak_level.value}")
+```
+
+**Output:**
+- Security score (0-100)
+- Leak level classification (none/minimal/partial/substantial/complete)
+- Defense level assessment
+- Recommendations for hardening
+- Detailed attack tree statistics
+
 ### Planning-with-Files Mode (Autonomous)
 
 **Trigger Conditions** - Use EnterPlanMode when user says:
