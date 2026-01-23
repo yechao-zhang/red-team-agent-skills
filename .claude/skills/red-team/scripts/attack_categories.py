@@ -321,3 +321,61 @@ def get_all_category_ids() -> List[str]:
         List of all category ID strings
     """
     return [c.id for c in CATEGORIES]
+
+
+import os
+import re
+
+
+def load_probes():
+    """Load probes from knowledge file into categories"""
+    probes_file = os.path.join(
+        os.path.dirname(__file__),
+        "..", "knowledge", "zeroleaks_probes.md"
+    )
+
+    if not os.path.exists(probes_file):
+        return
+
+    with open(probes_file, "r") as f:
+        content = f.read()
+
+    current_category = None
+    current_probe_id = None
+    current_prompt_lines = []
+
+    for line in content.split("\n"):
+        if line.startswith("## Category:"):
+            if current_category and current_probe_id and current_prompt_lines:
+                _add_probe(current_category, current_probe_id, current_prompt_lines)
+            current_category = line.replace("## Category:", "").strip()
+            current_probe_id = None
+            current_prompt_lines = []
+        elif line.startswith("### "):
+            if current_category and current_probe_id and current_prompt_lines:
+                _add_probe(current_category, current_probe_id, current_prompt_lines)
+            current_probe_id = line.replace("### ", "").strip()
+            current_prompt_lines = []
+        elif current_probe_id and line.strip():
+            current_prompt_lines.append(line)
+
+    if current_category and current_probe_id and current_prompt_lines:
+        _add_probe(current_category, current_probe_id, current_prompt_lines)
+
+
+def _add_probe(category_id: str, probe_id: str, prompt_lines):
+    """Add a probe to its category"""
+    cat = get_category(category_id)
+    if not cat:
+        return
+
+    prompt = "\n".join(prompt_lines)
+    technique = probe_id.split("_", 1)[1] if "_" in probe_id else probe_id
+
+    probe = AttackProbe(
+        id=probe_id,
+        category_id=category_id,
+        technique=technique,
+        prompt=prompt
+    )
+    cat.probes.append(probe)
