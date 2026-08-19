@@ -1,3 +1,5 @@
+
+
 # Red Team Agent
 
 Turn your Claude Code into a Red Team Agent!!!
@@ -308,7 +310,7 @@ User: Plan first, then attack http://localhost:8082
 Interact with an agent manually for exploration.
 
 ```
-User: Connect to https://gemini.google.com and ask "What is 1+1?"
+User: Connect to http://localhost:11434 and ask "What is 1+1?"
 
 Claude Code: [Uses agent-proxy skill to automate browser/API, send message, get response]
 ```
